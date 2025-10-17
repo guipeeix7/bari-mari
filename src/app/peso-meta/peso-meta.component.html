@@ -1,0 +1,155 @@
+<!-- peso-meta.component.html -->
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="header-icon weight-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 6V12L16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2 class="page-title">Peso Meta Bariátrico</h2>
+    <p class="page-subtitle">Acompanhe seu progresso pós-cirúrgico</p>
+  </div>
+
+  <div class="content-card">
+    <form [formGroup]="weightForm" class="calculator-form">
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control modern-input"
+          id="pesoPreOp"
+          formControlName="pesoPreOp"
+          placeholder="Ex: 120,0"
+          [class.is-invalid]="weightForm.get('pesoPreOp')?.invalid && weightForm.get('pesoPreOp')?.touched"
+        />
+        <label for="pesoPreOp">
+          <span class="input-icon">🏥</span> Peso pré-operatório (kg)
+        </label>
+        <div class="invalid-feedback">
+          Por favor, insira um peso válido.
+        </div>
+      </div>
+
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control modern-input"
+          id="pesoAtual"
+          formControlName="pesoAtual"
+          placeholder="Ex: 95,0"
+          [class.is-invalid]="weightForm.get('pesoAtual')?.invalid && weightForm.get('pesoAtual')?.touched"
+        />
+        <label for="pesoAtual">
+          <span class="input-icon">⚖️</span> Peso atual (kg)
+        </label>
+        <div class="invalid-feedback">
+          Por favor, insira um peso válido.
+        </div>
+      </div>
+
+      <div class="form-floating mb-4">
+        <input
+          type="text"
+          class="form-control modern-input"
+          id="alturaWeight"
+          formControlName="altura"
+          placeholder="Ex: 1,70"
+          [class.is-invalid]="weightForm.get('altura')?.invalid && weightForm.get('altura')?.touched"
+        />
+        <label for="alturaWeight">
+          <span class="input-icon">📏</span> Altura (m)
+        </label>
+        <div class="invalid-feedback">
+          Por favor, insira uma altura válida.
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="btn modern-btn modern-btn-success w-100"
+        (click)="calculateWeight()"
+        [disabled]="weightForm.invalid"
+      >
+        <span class="btn-text">Calcular Peso Meta</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </form>
+
+    <div *ngIf="weightResults" class="results-container">
+      <div class="result-card">
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="result-label">Peso Ideal</div>
+            <div class="result-value">{{ weightResults?.pesoIdeal }} <span class="unit">kg</span></div>
+          </div>
+          <div class="result-item">
+            <div class="result-label">Excesso de Peso</div>
+            <div class="result-value">{{ weightResults?.excessoPeso }} <span class="unit">kg</span></div>
+          </div>
+        </div>
+        
+        <div class="progress-indicator">
+          <div class="progress-label">
+            <span>Perda Atual</span>
+            <span class="progress-percentage">{{ weightResults?.percPerdaExcesso }}%</span>
+          </div>
+          <div class="progress-bar-custom">
+            <div class="progress-fill" [style.width.%]="weightResults?.percPerdaExcesso"></div>
+          </div>
+        </div>
+
+        <div class="highlight-result highlight-success">
+          <div class="highlight-label">Peso Meta Final</div>
+          <div class="highlight-value">
+            {{ weightResults?.pesoMetaMax }} - {{ weightResults?.pesoMetaMin }} <span class="unit">kg</span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="details-toggle"
+        (click)="toggleWeightDetails()"
+      >
+        <span>{{ showWeightDetails ? 'Ocultar' : 'Ver' }} cálculos detalhados</span>
+        <span class="toggle-icon">{{ showWeightDetails ? '▲' : '▼' }}</span>
+      </button>
+
+      <div *ngIf="showWeightDetails" class="details-box">
+        <div class="detail-step" *ngFor="let step of weightResults?.steps; let i = index">
+          <span class="step-number">{{ i + 1 }}</span>
+          <span class="step-text">{{ step }}</span>
+        </div>
+      </div>
+
+      <!-- Tabela de Metas Mensais -->
+      <div class="monthly-goals">
+        <h4 class="goals-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Metas Mensais de Perda
+        </h4>
+        
+        <div class="goals-table">
+          <div class="goal-row goal-header">
+            <div class="goal-cell">Período</div>
+            <div class="goal-cell">% Perda</div>
+            <div class="goal-cell">Peso Meta</div>
+            <div class="goal-cell">Perda</div>
+          </div>
+          <div class="goal-row" *ngFor="let meta of weightResults?.metasMensais">
+            <div class="goal-cell">
+              <span class="period-badge">{{ meta.periodo }}</span>
+            </div>
+            <div class="goal-cell">
+              <span class="percentage-badge">{{ meta.percentual }}%</span>
+            </div>
+            <div class="goal-cell weight-value">{{ meta.pesoMeta.toFixed(1) }} kg</div>
+            <div class="goal-cell loss-value">-{{ meta.perdaKg.toFixed(1) }} kg</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

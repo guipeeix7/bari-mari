@@ -1,0 +1,98 @@
+<!-- meta-proteica.component.html -->
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="header-icon protein-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2 class="page-title">Meta Proteica</h2>
+    <p class="page-subtitle">Calcule sua necessidade diária de proteínas</p>
+  </div>
+
+  <div class="content-card">
+    <form [formGroup]="proteinForm" class="calculator-form">
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control modern-input"
+          id="pesoProtein"
+          formControlName="peso"
+          placeholder="Ex: 85,5"
+          [class.is-invalid]="proteinForm.get('peso')?.invalid && proteinForm.get('peso')?.touched"
+        />
+        <label for="pesoProtein">
+          <span class="input-icon">⚖️</span> Peso atual (kg)
+        </label>
+        <div class="invalid-feedback">
+          Por favor, insira um peso válido.
+        </div>
+      </div>
+
+      <div class="form-floating mb-4">
+        <input
+          type="text"
+          class="form-control modern-input"
+          id="alturaProtein"
+          formControlName="altura"
+          placeholder="Ex: 1,70"
+          [class.is-invalid]="proteinForm.get('altura')?.invalid && proteinForm.get('altura')?.touched"
+        />
+        <label for="alturaProtein">
+          <span class="input-icon">📏</span> Altura (m)
+        </label>
+        <div class="invalid-feedback">
+          Por favor, insira uma altura válida.
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="btn modern-btn w-100"
+        (click)="calculateProtein()"
+        [disabled]="proteinForm.invalid"
+      >
+        <span class="btn-text">Calcular Meta Proteica</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </form>
+
+    <div *ngIf="proteinResults" class="results-container">
+      <div class="result-card">
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="result-label">Peso Ideal</div>
+            <div class="result-value">{{ proteinResults?.pesoIdeal }} <span class="unit">kg</span></div>
+          </div>
+          <div class="result-item">
+            <div class="result-label">IMC Atual</div>
+            <div class="result-value">{{ proteinResults?.imcAtual }}</div>
+          </div>
+        </div>
+        
+        <div class="highlight-result">
+          <div class="highlight-label">Meta Proteica Diária</div>
+          <div class="highlight-value">
+            {{ proteinResults?.metaProteicaMin }} - {{ proteinResults?.metaProteicaMax }} <span class="unit">g</span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="details-toggle"
+        (click)="toggleProteinDetails()"
+      >
+        <span>{{ showProteinDetails ? 'Ocultar' : 'Ver' }} cálculos detalhados</span>
+        <span class="toggle-icon">{{ showProteinDetails ? '▲' : '▼' }}</span>
+      </button>
+
+      <div *ngIf="showProteinDetails" class="details-box">
+        <div class="detail-step" *ngFor="let step of proteinResults?.steps; let i = index">
+          <span class="step-number">{{ i + 1 }}</span>
+          <span class="step-text">{{ step }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
