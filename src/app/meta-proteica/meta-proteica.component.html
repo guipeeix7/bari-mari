@@ -37,6 +37,8 @@
           id="alturaProtein"
           formControlName="altura"
           placeholder="Ex: 1,70"
+          mask="0,00"
+          [dropSpecialCharacters]="false"
           [class.is-invalid]="proteinForm.get('altura')?.invalid && proteinForm.get('altura')?.touched"
         />
         <label for="alturaProtein">
@@ -60,17 +62,6 @@
 
     <div *ngIf="proteinResults" class="results-container">
       <div class="result-card">
-        <div class="result-grid">
-          <div class="result-item">
-            <div class="result-label">Peso Ideal</div>
-            <div class="result-value">{{ proteinResults?.pesoIdeal }} <span class="unit">kg</span></div>
-          </div>
-          <div class="result-item">
-            <div class="result-label">IMC Atual</div>
-            <div class="result-value">{{ proteinResults?.imcAtual }}</div>
-          </div>
-        </div>
-        
         <div class="highlight-result">
           <div class="highlight-label">Meta Proteica Diária</div>
           <div class="highlight-value">

@@ -2,10 +2,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 
 interface ProteinResults {
-  pesoIdeal: string;
-  imcAtual: string;
   metaProteicaMin: string;
   metaProteicaMax: string;
   steps: string[];
@@ -14,7 +13,8 @@ interface ProteinResults {
 @Component({
   selector: 'app-meta-proteica',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, NgxMaskDirective],
+  providers: [provideNgxMask()],
   templateUrl: './meta-proteica.component.html',
   styleUrls: ['./meta-proteica.component.scss']
 })
@@ -64,12 +64,10 @@ export class MetaProteicaComponent implements OnInit {
     const metaProteicaMax = 2.0 * pesoIdeal;
 
     this.proteinResults = {
-      pesoIdeal: pesoIdeal.toFixed(1),
-      imcAtual: imcAtual.toFixed(1),
       metaProteicaMin: metaProteicaMin.toFixed(1),
       metaProteicaMax: metaProteicaMax.toFixed(1),
       steps: [
-        `Peso ideal base = 25 × ${altura.toFixed(2)} × ${altura.toFixed(2)} = ${pesoIdealBase.toFixed(1)} kg`,
+        `Peso para IMC 25 = 25 × ${altura.toFixed(2)} × ${altura.toFixed(2)} = ${pesoIdealBase.toFixed(1)} kg`,
         `IMC atual = ${peso.toFixed(1)} / (${altura.toFixed(2)} × ${altura.toFixed(2)}) = ${imcAtual.toFixed(1)}`,
         imcAtual <= 25 
           ? `IMC ≤ 25, então peso ideal = peso atual = ${peso.toFixed(1)} kg`

@@ -37,18 +37,24 @@
           },
           "configurations": {
             "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
-                }
-              ],
+             "budgets": [
+              {
+                "type": "anyComponentStyle",
+                "maximumWarning": "200kb",
+                "maximumError": "250kb"
+              },
+              {
+                "type": "initial",
+                "maximumWarning": "2mb",
+                "maximumError": "3mb"
+              },
+              {
+                "type": "bundle",
+                "name": "styles",
+                "maximumWarning": "250kb",
+                "maximumError": "300kb"
+              }
+            ],
               "outputHashing": "all"
             },
             "development": {

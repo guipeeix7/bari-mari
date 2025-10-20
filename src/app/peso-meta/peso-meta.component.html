@@ -54,6 +54,8 @@
           id="alturaWeight"
           formControlName="altura"
           placeholder="Ex: 1,70"
+          mask="0,00"
+          [dropSpecialCharacters]="false"
           [class.is-invalid]="weightForm.get('altura')?.invalid && weightForm.get('altura')?.touched"
         />
         <label for="alturaWeight">
@@ -77,13 +79,9 @@
 
     <div *ngIf="weightResults" class="results-container">
       <div class="result-card">
-        <div class="result-grid">
+        <div class="result-grid d-flex justify-content-center">
           <div class="result-item">
-            <div class="result-label">Peso Ideal</div>
-            <div class="result-value">{{ weightResults?.pesoIdeal }} <span class="unit">kg</span></div>
-          </div>
-          <div class="result-item">
-            <div class="result-label">Excesso de Peso</div>
+            <div class="result-label">Excesso de peso pré-operatório</div>
             <div class="result-value">{{ weightResults?.excessoPeso }} <span class="unit">kg</span></div>
           </div>
         </div>
@@ -99,10 +97,16 @@
         </div>
 
         <div class="highlight-result highlight-success">
-          <div class="highlight-label">Peso Meta Final</div>
+          <div class="highlight-label">Peso Meta Final (com 1 ano a 1 ano e meio de pós-operatório)</div>
           <div class="highlight-value">
-            {{ weightResults?.pesoMetaMax }} - {{ weightResults?.pesoMetaMin }} <span class="unit">kg</span>
+            {{ weightResults?.pesoMetaMax }} ~ {{ weightResults?.pesoMetaMin }} <span class="unit">kg</span>
           </div>
+          <span>
+            <small>
+              Média = {{pesoMedio.toFixed(1)}} kg
+            </small>
+          </span>
+          
         </div>
       </div>
 
@@ -121,6 +125,39 @@
         </div>
       </div>
 
+      <!-- Gráficos -->
+      <div class="charts-section">
+        <div class="row g-4">
+          <div class="col-md-12">
+            <div class="chart-card">
+              <h5 class="chart-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Progresso de Perda
+              </h5>
+              <div class="chart-container">
+                <canvas #progressChart></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="chart-card">
+              <h5 class="chart-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 3V21M21 21H3M7 13L12 8L16 12L20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Evolução Mensal
+              </h5>
+              <div class="chart-container">
+                <canvas #monthlyChart></canvas>
+              </div>
+              <p class="chart-description">Veja o peso esperado em média para cada tempo de pós-operatório.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Tabela de Metas Mensais -->
       <div class="monthly-goals">
         <h4 class="goals-title">
@@ -134,9 +171,9 @@
         <div class="goals-table">
           <div class="goal-row goal-header">
             <div class="goal-cell">Período</div>
-            <div class="goal-cell">% Perda</div>
-            <div class="goal-cell">Peso Meta</div>
-            <div class="goal-cell">Perda</div>
+            <div class="goal-cell">Percentual de perda do excesso de peso</div>
+            <div class="goal-cell">Peso meta esperado para esse período</div>
+            <div class="goal-cell">Perda total esperada até esse período</div>
           </div>
           <div class="goal-row" *ngFor="let meta of weightResults?.metasMensais">
             <div class="goal-cell">

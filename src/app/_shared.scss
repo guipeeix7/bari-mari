@@ -160,6 +160,100 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+// Alert Reganho
+.alert-reganho {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  border: 2px solid;
+  animation: slideUp 0.6s ease-out;
+
+  &.alert-success {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.08) 100%);
+    border-color: #10b981;
+    color: #065f46;
+
+    .alert-icon svg {
+      color: #10b981;
+    }
+
+    .alert-title {
+      color: #047857;
+    }
+  }
+
+  &.alert-warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(217, 119, 6, 0.08) 100%);
+    border-color: #f59e0b;
+    color: #92400e;
+
+    .alert-icon svg {
+      color: #f59e0b;
+    }
+
+    .alert-title {
+      color: #b45309;
+    }
+  }
+
+  &.alert-danger {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(220, 38, 38, 0.08) 100%);
+    border-color: #ef4444;
+    color: #991b1b;
+
+    .alert-icon svg {
+      color: #ef4444;
+    }
+
+    .alert-title {
+      color: #dc2626;
+    }
+  }
+}
+
+.alert-icon {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: white;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.alert-message {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: inherit;
+
+  strong {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  br {
+    display: block;
+    content: "";
+    margin: 0.5rem 0;
+  }
+}
+
 .result-card {
   background: #f7fafc;
   border-radius: 16px;
@@ -410,6 +504,45 @@
 .loss-value {
   font-weight: 700;
   color: #f5576c;
+}
+
+// Charts Section
+.charts-section {
+  margin: 2rem 0;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.chart-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 1.25rem;
+
+  svg {
+    color: #667eea;
+  }
+}
+
+.chart-container {
+  position: relative;
+  height: 280px;
+  width: 100%;
 }
 
 // Responsive
